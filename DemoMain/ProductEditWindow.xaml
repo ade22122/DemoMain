@@ -1,0 +1,115 @@
+<Window x:Class="DemoMain.ProductEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Товар"
+        Height="720"
+        Width="800"
+        Icon="/Res/icon.png"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Name="TitleText"
+                   Text="Товар"
+                   FontSize="28"
+                   FontWeight="Bold"
+                   Margin="0 0 0 14"/>
+
+        <!-- Форма товара: слева подписи, по центру поля, справа изображение. -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="180"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="210"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="Артикул" Grid.Row="0"/>
+            <TextBox Name="ArticleBox" Grid.Row="0" Grid.Column="1" MaxLength="30"/>
+
+            <TextBlock Text="Название" Grid.Row="1" Margin="0 8 0 0"/>
+            <TextBox Name="NameBox" Grid.Row="1" Grid.Column="1" Margin="0 8 0 0" MaxLength="250"/>
+
+            <TextBlock Text="Категория" Grid.Row="2" Margin="0 8 0 0"/>
+            <ComboBox Name="CategoryBox" Grid.Row="2" Grid.Column="1" Margin="0 8 0 0" IsEditable="True"/>
+
+            <TextBlock Text="Ед. изм." Grid.Row="3" Margin="0 8 0 0"/>
+            <ComboBox Name="UnitBox" Grid.Row="3" Grid.Column="1" Margin="0 8 0 0" IsEditable="True"/>
+
+            <TextBlock Text="Цена" Grid.Row="4" Margin="0 8 0 0"/>
+            <TextBox Name="PriceBox" Grid.Row="4" Grid.Column="1" Margin="0 8 0 0" MaxLength="10"
+                     PreviewTextInput="DecimalBox_PreviewTextInput"
+                     DataObject.Pasting="DecimalBox_Pasting"/>
+
+            <TextBlock Text="Скидка %" Grid.Row="5" Margin="0 8 0 0"/>
+            <TextBox Name="DiscountBox" Grid.Row="5" Grid.Column="1" Margin="0 8 0 0" MaxLength="2"
+                     PreviewTextInput="NumberBox_PreviewTextInput"
+                     DataObject.Pasting="NumberBox_Pasting"/>
+
+            <TextBlock Text="На складе" Grid.Row="6" Margin="0 8 0 0"/>
+            <TextBox Name="StockBox" Grid.Row="6" Grid.Column="1" Margin="0 8 0 0" MaxLength="5"
+                     PreviewTextInput="NumberBox_PreviewTextInput"
+                     DataObject.Pasting="NumberBox_Pasting"/>
+
+            <TextBlock Text="Поставщик/автор" Grid.Row="7" Margin="0 8 0 0"/>
+            <ComboBox Name="SupplierBox" Grid.Row="7" Grid.Column="1" Margin="0 8 0 0" IsEditable="True"/>
+
+            <TextBlock Text="Производитель" Grid.Row="8" Margin="0 8 0 0"/>
+            <ComboBox Name="ManufacturerBox" Grid.Row="8" Grid.Column="1" Margin="0 8 0 0" IsEditable="True"/>
+
+            <TextBlock Text="Описание" Grid.Row="9" Margin="0 8 0 0"/>
+            <TextBox Name="DescriptionBox"
+                     Grid.Row="9"
+                     Grid.Column="1"
+                     Margin="0 8 0 0"
+                     MaxLength="1000"
+                     Height="110"
+                     TextWrapping="Wrap"
+                     AcceptsReturn="True"/>
+
+            <StackPanel Grid.Column="2"
+                        Grid.RowSpan="10"
+                        Margin="20 0 0 0">
+                <Image Name="PhotoImage"
+                       Width="180"
+                       Height="200"
+                       Stretch="Uniform"
+                       Margin="0 0 0 10"/>
+                <Button Content="Выбрать фото"
+                        Click="ChoosePhotoButton_Click"/>
+                <TextBlock Name="PhotoText"
+                           TextWrapping="Wrap"
+                           FontSize="12"
+                           Margin="0 8 0 0"/>
+            </StackPanel>
+        </Grid>
+
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0 16 0 0">
+            <Button Content="Сохранить"
+                    Width="130"
+                    Click="SaveButton_Click"/>
+            <Button Content="Отмена"
+                    Width="110"
+                    Click="CancelButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
